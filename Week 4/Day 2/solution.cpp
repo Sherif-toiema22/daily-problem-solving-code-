@@ -21,5 +21,6 @@ int main() {
         long long ans=l/lcm(ga,gb);
         cout<<ans <<"\n";
     }
-    return 0;
+    
+    return 0 ;
 }

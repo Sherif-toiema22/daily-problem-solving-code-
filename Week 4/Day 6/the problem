@@ -1,0 +1,259 @@
+https://vjudge.net/problem/AtCoder-abc175_b
+
+Problem Statement
+We have sticks numbered 
+1
+,
+⋯
+,
+N
+1,⋯,N. The length of Stick 
+i
+i 
+(
+1
+≤
+i
+≤
+N
+)
+(1≤i≤N) is 
+L
+i
+L 
+i
+​
+ .
+
+In how many ways can we choose three of the sticks with different lengths that can form a triangle?
+
+That is, find the number of triples of integers 
+(
+i
+,
+j
+,
+k
+)
+(i,j,k) 
+(
+1
+≤
+i
+<
+j
+<
+k
+≤
+N
+)
+(1≤i<j<k≤N) that satisfy both of the following conditions:
+
+L
+i
+L 
+i
+​
+ , 
+L
+j
+L 
+j
+​
+ , and 
+L
+k
+L 
+k
+​
+  are all different.
+There exists a triangle whose sides have lengths 
+L
+i
+L 
+i
+​
+ , 
+L
+j
+L 
+j
+​
+ , and 
+L
+k
+L 
+k
+​
+ .
+Constraints
+1
+≤
+N
+≤
+100
+1≤N≤100
+1
+≤
+L
+i
+≤
+10
+9
+1≤L 
+i
+​
+ ≤10 
+9
+ 
+All values in input are integers.
+Input
+Input is given from Standard Input in the following format:
+
+N
+N
+L
+1
+L 
+1
+​
+  
+L
+2
+L 
+2
+​
+  
+⋯
+⋯ 
+L
+N
+L 
+N
+​
+ 
+Output
+Print the number of ways to choose three of the sticks with different lengths that can form a triangle.
+
+Sample 1
+Input	Output
+5
+4 4 9 7 5
+5
+The following five triples 
+(
+i
+,
+j
+,
+k
+)
+(i,j,k) satisfy the conditions: 
+(
+1
+,
+3
+,
+4
+)
+(1,3,4), 
+(
+1
+,
+4
+,
+5
+)
+(1,4,5), 
+(
+2
+,
+3
+,
+4
+)
+(2,3,4), 
+(
+2
+,
+4
+,
+5
+)
+(2,4,5), and 
+(
+3
+,
+4
+,
+5
+)
+(3,4,5).
+
+Sample 2
+Input	Output
+6
+4 5 4 3 3 5
+8
+We have two sticks for each of the lengths 
+3
+3, 
+4
+4, and 
+5
+5. To satisfy the first condition, we have to choose one from each length.
+
+There is a triangle whose sides have lengths 
+3
+3, 
+4
+4, and 
+5
+5, so we have 
+2
+3
+=
+8
+2 
+3
+ =8 triples 
+(
+i
+,
+j
+,
+k
+)
+(i,j,k) that satisfy the conditions.
+
+Sample 3
+Input	Output
+10
+9 4 6 1 9 6 10 6 6 8
+39
+Sample 4
+Input	Output
+2
+1 1
+0
+No triple 
+(
+i
+,
+j
+,
+k
+)
+(i,j,k) satisfies 
+1
+≤
+i
+<
+j
+<
+k
+≤
+N
+1≤i<j<k≤N, so we should print 
+0
+0.
