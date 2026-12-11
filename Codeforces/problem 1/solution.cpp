@@ -1,49 +1,42 @@
-#include <iostream>
-#include <string>
-#include <unordered_set>
-#include <algorithm>
-
+#include<bits/stdc++.h>
 using namespace std;
-
-int best_len;
-unordered_set<string> visited;
-
-void SherifSolves(const string& cur) {
-    if (visited.count(cur)) return;
-    visited.insert(cur);
-
-    best_len = min(best_len, (int)cur.size());
-    if (best_len <= 1) return;
-
-    for (int i = 0; i + 1 < (int)cur.size(); ++i) {
-        if (cur[i] != cur[i + 1]) {
-            string nxt;
-            nxt.reserve(cur.size() - 1);
-            nxt.append(cur, 0, i + 1);
-            nxt.append(cur, i + 2, cur.size() - (i + 2));
-            SherifSolves(nxt);
-        }
-    }
-}
-
-int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-
+// InputCopy
+// 4
+// 5
+// 5 3 4 1 2
+// 1
+// 1
+// 3
+// 2 5 8
+// 3
+// 9 10 15
+// OutputCopy
+// 1
+// 1
+// -1
+// 9
+int main()
+{
     int t;
-    if (!(cin >> t)) return 0;
-
-    while (t--) {
+    cin>>t;
+    while(t--){
         int n;
-        string s;
-        cin >> n >> s;
+        cin>>n;
+        bool f=0;
+        int arr[n];
+        for(int i=0;i<n;i++){
+            cin>>arr[i];
+            
+        }
+        sort(arr,arr+n);
+        for(int i=0;i<n;i++){
+        if(arr[i]%3!=2){
+                cout<<arr[i]<<endl;
+                f=1;
+                break;
+            }}
+        if(f==0) cout<<-1<<endl;
 
-        visited.clear();
-        best_len = n;
-        SherifSolves(s);
-
-        cout << best_len << '\n';
     }
 
-    return 0;
 }
