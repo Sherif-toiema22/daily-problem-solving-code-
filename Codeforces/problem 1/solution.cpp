@@ -1,20 +1,17 @@
 #include<bits/stdc++.h>
 using namespace std;
-// InputCopy
+// 3
+// 3
+// abbc
+// 3
+// aaaa
 // 4
-// 5
-// 5 3 4 1 2
+// aabbb
+
 // 1
 // 1
-// 3
-// 2 5 8
-// 3
-// 9 10 15
-// OutputCopy
-// 1
-// 1
-// -1
-// 9
+// 2
+
 int main()
 {
     int t;
@@ -22,20 +19,18 @@ int main()
     while(t--){
         int n;
         cin>>n;
-        bool f=0;
-        int arr[n];
+        int ans=0;
+        string s;
+        cin>>s;
         for(int i=0;i<n;i++){
-            cin>>arr[i];
+            if( s[i]==s[i+1])
+            ans++;
+            int j=i;
+            while(j<n && s[j]==s[i]) j++;
             
+            i=j-1;
         }
-        sort(arr,arr+n);
-        for(int i=0;i<n;i++){
-        if(arr[i]%3!=2){
-                cout<<arr[i]<<endl;
-                f=1;
-                break;
-            }}
-        if(f==0) cout<<-1<<endl;
+        cout<<ans<<endl;
 
     }
 
