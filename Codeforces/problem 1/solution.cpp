@@ -1,37 +1,44 @@
-#include<bits/stdc++.h>
+
+#include <bits/stdc++.h>
 using namespace std;
-// 3
-// 3
-// abbc
-// 3
-// aaaa
-// 4
-// aabbb
 
-// 1
-// 1
-// 2
-
-int main()
-{
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
     int t;
-    cin>>t;
-    while(t--){
-        int n;
-        cin>>n;
-        int ans=0;
-        string s;
-        cin>>s;
-        for(int i=0;i<n;i++){
-            if( s[i]==s[i+1])
-            ans++;
-            int j=i;
-            while(j<n && s[j]==s[i]) j++;
-            
-            i=j-1;
+    cin >> t;
+    while (t--) {
+        int n,x;
+        cin >>n>>x;
+        vector<int>a(n);
+        for (int i = 0; i < n; i++) {
+            cin >> a[i];
         }
-        cout<<ans<<endl;
+        for (int len = 1; len <= n; len++) {
+            long long best = 0;
+            for (int pos = 0;pos<=len;pos++) {
+                long long cost = 0;
+                int mx = 0;
+                for (int j =0; j<=len;j++) {
+                    int val;
 
+                    if (j ==pos) {
+                        val =x;
+                    } else {
+                        int originalIndex =j -(j > pos);
+                        val =a[originalIndex];
+                    }
+
+                    mx =max(mx,val);
+                    cost+=mx;
+                }
+
+                best =max(best,cost);
+            }
+
+            cout << best << (len == n ? '\n' : ' ');
+        }
     }
 
+    return 0;
 }
