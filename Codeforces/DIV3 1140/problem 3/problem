@@ -1,76 +1,108 @@
-After eating and settling down on a soft blanket by the lake, Sunny and Aubrey began gazing at the sky. The friends noticed an unusual long band of n
- clouds, where each cloud is either fluffy and white (represented as "0") or thin and dark (represented as "1"). Let s
- be the current string of cloud types.
+C. Tedious Problem
+time limit per test2 seconds
+memory limit per test256 megabytes
+You are given an array a
+ of n
+ numbers a1,…,an
+ and a number x
+. You process each index i
+ from 1
+ to n
+ exactly once, independently of the other indices, and choose exactly one of three actions for it:
 
-While watching the sky, Aubrey noticed an unusual phenomenon: when gusts of wind blow through the cloud band, a "cloud swirl" occurs.
+replace ai
+ with ai+x
+;
+replace ai
+ with ai⋅x
+;
+leave ai
+ unchanged.
+For example, for the array [1,1,2]
+ and x=3
+, it is possible to obtain, in particular, the arrays [1,1,2]
+, [1,3,2]
+, or [1,3,6]
+, but it is impossible to obtain [5,1,2]
+ or [9,1,2]
+.
 
-In one cloud swirl, the friends can choose two clouds at positions i
- and j
- (1≤i<j≤|s|
-) that have the same type (si=sj
-). As a result of this wind:
-
-Both selected clouds si
- and sj
- dissipate and completely disappear from the band.
-All clouds located strictly between them (at positions from i+1
- to j−1
-) invert their type due to turbulence: a white cloud ("0") becomes dark ("1"), and a dark cloud ("1") becomes white ("0").
-The remaining clouds keep their order and are renumbered starting from one.
-Can the friends make the cloud band empty by applying this operation?
+Your task is to make the array a
+ sorted in non-decreasing order, or determine that it is impossible.
 
 Input
-Each test consists of multiple test cases. The first line contains an integer t
- (1≤t≤104
-) — the number of test cases. The description of the test cases follows.
+Each test consists of several test cases. The first line contains an integer t
+ (1≤t≤104)
+ — the number of test cases. The description of the test cases follows.
 
-The first line of each test case contains a single integer n
+The first line of each test case contains two integers n
+ and x
  (1≤n≤2⋅105
-) — the initial length of the cloud band.
+, 1≤x≤109
+) — the length of the array and the number used in the operations.
 
-The second line contains a binary string s
- of length n
- consisting only of characters '0' and '1'.
+The second line of each test case contains n
+ integers a1,…,an
+ (1≤ai≤109
+) — the elements of the array.
 
-The sum of n
+It is guaranteed that the sum of n
  over all test cases does not exceed 2⋅105
 .
 
 Output
-For each test case, print YES if the sky can be completely cleared of clouds, and NO otherwise.
+For each test case, output a string consisting of n
+ characters. At the i
+-th position, print:
 
-You can output each letter in any case (for example, YES, Yes, yes will be recognized as a positive answer).
+"+", if you replaced ai
+ with ai+x
+.
+
+"*", if you replaced ai
+ with ai⋅x
+.
+
+"-", if you did not perform an operation on ai
+.
+
+If there are several valid answers, output any of them.
+
+If it is impossible to make the array sorted in non-decreasing order, output −1
+.
 
 Example
 InputCopy
 7
-4
-0000
-4
-0101
-6
-011010
-2
-01
-3
-000
-4
-1000
-6
-010001
+5 1
+1 1 1 1 1
+5 1
+2 1 1 1 1
+5 1
+3 1 1 1 1
+5 5
+1 5 2 3 5
+5 7
+1 5 12 4 50
+3 1000000000
+1000000000 999999999 999999998
+4 1000000000
+1000000000 999999999 999999998 999999997
 OutputCopy
-YES
-NO
-YES
-NO
-NO
-YES
-YES
+-----
+-++++
+-1
+--+++
+---*-
+-+*
+-1
 Note
-In the third test case, remove the clouds at positions 1
- and 4
- in 011010. After the inversion the band reads 0010. Removing positions 2
- and 4
- now leaves 00, whose two clouds can disappear together.
+In the first example, no operations need to be performed because the array is already in the required form.
 
-In the fourth test case the two clouds have different types, so there is no legal first move.
+In the second example, the array becomes [2,2,2,2,2]
+, which satisfies the condition.
+
+In the third example, consider the second element. It can be replaced either with 1+1=2
+ or with 1⋅1=1
+. In either case, it remains less than 3
+, so it is impossible to obtain an array in the required form.

@@ -1,0 +1,82 @@
+C. MEX and XOR
+time limit per test2 seconds
+memory limit per test256 megabytes
+
+We call an array good if the xor
+∗
+ of all its elements is equal to the mex
+†
+ of all its elements.
+
+You are given an integer n
+. Consider the array of integers 0,1,…,n−1
+. Determine the minimum number of elements that can be removed from it so that it becomes good.
+
+∗
+xor
+ of all elements of the set of numbers c1,c2,…,cn
+ is c1⊕c2⊕…⊕cn
+, where ⊕
+ denotes the bitwise XOR operation. For an empty set of numbers, their xor
+ is equal to 0
+.
+
+†
+The minimum excluded (MEX) of a collection of integers c1,c2,…,ck
+ is defined as the smallest non-negative integer x
+ which does not occur in the collection c
+.
+
+Input
+Each test contains multiple test cases. The first line contains the number of test cases t
+ (1≤t≤104
+). The description of the test cases follows.
+
+The only line of each test case contains a single integer n
+ (1≤n≤109
+) — the length of the initial array.
+
+Output
+For each test case, output a single integer — the minimum number of elements that need to be removed from the array so that it becomes good.
+
+Example
+InputCopy
+4
+1
+2
+3
+4
+OutputCopy
+1
+2
+0
+1
+Note
+In the first test case, for the array [0]
+, the value of xor
+ is 0
+, and mex
+ is 1
+. After removing the only element, both values become 0
+, so the answer is 1
+.
+
+In the second test case, for the array [0,1]
+, the values of xor
+ and mex
+ are 1
+ and 2
+, respectively. If one element is removed, two arrays are possible: [0]
+ and [1]
+. In the first case, the values of xor
+ and mex
+ are 0
+ and 1
+, and in the second case they are 1
+ and 0
+, respectively. Therefore, both elements must be removed.
+
+In the third test case, the values of xor
+ and mex
+ are 3
+, so no elements need to be remove

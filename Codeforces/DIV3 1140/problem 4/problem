@@ -1,108 +1,164 @@
-While experimenting with the clouds, Sunny and Aubrey accidentally summoned heavy rain and ran to take shelter inside the "Othermart" shopping mall. Along its long main corridor, there are n
- pairs of shops. In the i
--th pair, the shop on the left sells a product for xi
- coins, and the shop on the right sells a product for yi
- coins.
+D. Big Jumps
+time limit per test1 second
+memory limit per test256 megabytes
+Initially, you are standing at the point (0,0)
+ on the coordinate plane. You are given a string s
+ of length n
+ consisting of the characters L
+, R
+, U
+, D
+. At each moment of time i
+ (0≤i≤n−1
+), you perform the following two actions in order:
 
-The friends visit the pairs of shops in order from 1
- to n
-. Initially, Sunny is on the left side of the corridor, and Aubrey is on the right side.
-
-At each pair of shops, the participant currently on the left chooses one of the following actions:
-
-Buy. Both participants buy a product: the participant on the left pays xi
- coins, and the participant on the right pays yi
- coins. They stay on their current sides for the next pair of shops.
-Skip. Neither participant buys anything. They swap sides before proceeding to the next pair of shops.
-There is no limit on the amount of money either participant can spend. Both participants know all the prices in advance.
-
-After all n
- pairs of shops have been visited, let d=s1−s2
-, where s1
- is the total amount spent by Sunny and s2
- is the total amount spent by Aubrey. Sunny wants to maximize d
-, while Aubrey wants to minimize it.
-
-The participant who spends more wins. Determine the outcome if both participants play optimally: Sunny wins if d>0
-, Aubrey wins if d<0
-, and the game is a draw if d=0
+Suppose you are currently standing at the point (x,y)
+. You mark this point.
+You move a distance of 2i
+ in the direction si
+:
+si=L
+: left, to the point (x−2i,y)
+,
+si=R
+: right, to the point (x+2i,y)
+,
+si=U
+: up, to the point (x,y+2i)
+,
+si=D
+: down, to the point (x,y−2i)
 .
+During the move, you pass over all points between its endpoints. The endpoints of the move are not considered passed over.
+Find the total number of times when, during a move, you pass over a point that was marked at one of the previous moments. If you pass over several marked points during a single move, each of them is counted separately. If you pass over the same marked point during different moves, each such occurrence is also counted separately.
 
+Below is the path for s="RLU"
+:
+
+			
+Moment 0
+ before the move. The point (0,0)
+ is marked	Moment 1
+ before the move. The point (1,0)
+ is marked	Moment 2
+ before the move. The point (−1,0)
+ is marked	Moment 2
+ after the move. The point (−1,4)
+ is not marked
+During the move at moment 1
+, you passed over the point (0,0)
+. Total number of passings over marked points across all moments: 0+1+0=1
+.
 Input
-Each test consists of multiple test cases. The first line contains an integer t
+Each test contains multiple test cases. The first line contains the number of test cases t
  (1≤t≤104
-) — the number of test cases. The description of the test cases follows.
+). The description of the test cases follows.
 
 The first line of each test case contains an integer n
  (1≤n≤2⋅105
-) — the number of pairs of shops.
+) — the length of the string s
+.
 
-The second line contains n
- integers x1,x2,…,xn
- (1≤xi≤109
-) — the prices at the shops on the left side.
+The second line contains the string s
+ consisting of the characters L
+, R
+, U
+, D
+.
 
-The third line contains n
- integers y1,y2,…,yn
- (1≤yi≤109
-) — the prices at the shops on the right side.
-
-The sum of n
+It is guaranteed that the sum of n
  over all test cases does not exceed 2⋅105
 .
 
 Output
-For each test case, print the answer: Sunny (if d>0
-), Aubrey (if d<0
-), or Draw (if d=0
-). Use the capitalization shown above.
+For each test case, output one integer — the number of times when, during a movement, you passed over a point that was marked on one of the previous steps.
 
 Example
 InputCopy
-8
 4
-4 3 1 4
-3 5 3 3
-1
-10
+3
+RLU
+4
+LURD
 5
+LLRRL
 2
-5 10
-5 1
-2
-10 10
-10 10
-2
-2 3
-4 1
-2
-1 3
-4 2
-4
-2 2 2 2
-5 2 3 4
-4
-2 1 1 2
-1 5 2 1
+DU
 OutputCopy
-Sunny
-Sunny
-Sunny
-Draw
-Draw
-Aubrey
-Draw
-Sunny
+1
+0
+6
+1
 Note
-In the first test case Sunny can buy at the first pair and skip the second. The difference is now 1
-. If Aubrey skips the third pair, Sunny buys at the fourth and the final difference is 2
-. If Aubrey buys at the third, the difference becomes 3
-, and if she buys at the fourth, the difference falls to 2
-. Sunny can therefore guarantee a win.
+The first test case is shown in the statement.
 
-In the sixth test case, buying immediately gives Sunny a difference of 1−4=−3
-. He can recover only 3−2=1
- at the second pair. If he skips the first pair, Aubrey buys at the second and the difference becomes 2−3=−1
-. Aubrey wins either way.
+In the second test case, s="LURD"
+.
 
+Moment 0
+. Point (0;0)
+ is marked. Jump L
+ by 20=1
+ to point (−1;0)
+.
+Moment 1
+. Point (−1;0)
+ is marked. Jump U
+ by 21=2
+ to point (−1;2)
+.
+Moment 2
+. Point (−1;2)
+ is marked. Jump R
+ by 22=4
+ to point (3;2)
+.
+Moment 3
+. Point (3;2)
+ is marked. Jump D
+ by 23=8
+ to point (3;−6)
+.
+In total, 0+0+0+0=0
+.
+In the third test case, s="LLRRL"
+.
 
+Moment 0
+. Point (0;0)
+ is marked. Jump L
+ by 20=1
+ to point (−1;0)
+.
+Moment 1
+. Point (−1;0)
+ is marked. Jump L
+ by 21=2
+ to point (−3;0)
+.
+Moment 2
+. Point (−3;0)
+ is marked. Jump R
+ by 22=4
+ to point (1;0)
+; marked points passed through: (−1;0)
+, (0;0)
+.
+Moment 3
+. Point (1;0)
+ is marked. Jump R
+ by 23=8
+ to point (9;0)
+.
+Moment 4
+. Point (9;0)
+ is marked. Jump L
+ by 24=16
+ to point (−7;0)
+; marked points passed through: (1;0)
+, (0;0)
+, (−1;0)
+, (−3;0)
+.
+In total, 0+0+2+0+4=6
+.
