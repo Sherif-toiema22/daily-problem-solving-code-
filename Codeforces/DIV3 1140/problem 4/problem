@@ -1,0 +1,108 @@
+While experimenting with the clouds, Sunny and Aubrey accidentally summoned heavy rain and ran to take shelter inside the "Othermart" shopping mall. Along its long main corridor, there are n
+ pairs of shops. In the i
+-th pair, the shop on the left sells a product for xi
+ coins, and the shop on the right sells a product for yi
+ coins.
+
+The friends visit the pairs of shops in order from 1
+ to n
+. Initially, Sunny is on the left side of the corridor, and Aubrey is on the right side.
+
+At each pair of shops, the participant currently on the left chooses one of the following actions:
+
+Buy. Both participants buy a product: the participant on the left pays xi
+ coins, and the participant on the right pays yi
+ coins. They stay on their current sides for the next pair of shops.
+Skip. Neither participant buys anything. They swap sides before proceeding to the next pair of shops.
+There is no limit on the amount of money either participant can spend. Both participants know all the prices in advance.
+
+After all n
+ pairs of shops have been visited, let d=s1−s2
+, where s1
+ is the total amount spent by Sunny and s2
+ is the total amount spent by Aubrey. Sunny wants to maximize d
+, while Aubrey wants to minimize it.
+
+The participant who spends more wins. Determine the outcome if both participants play optimally: Sunny wins if d>0
+, Aubrey wins if d<0
+, and the game is a draw if d=0
+.
+
+Input
+Each test consists of multiple test cases. The first line contains an integer t
+ (1≤t≤104
+) — the number of test cases. The description of the test cases follows.
+
+The first line of each test case contains an integer n
+ (1≤n≤2⋅105
+) — the number of pairs of shops.
+
+The second line contains n
+ integers x1,x2,…,xn
+ (1≤xi≤109
+) — the prices at the shops on the left side.
+
+The third line contains n
+ integers y1,y2,…,yn
+ (1≤yi≤109
+) — the prices at the shops on the right side.
+
+The sum of n
+ over all test cases does not exceed 2⋅105
+.
+
+Output
+For each test case, print the answer: Sunny (if d>0
+), Aubrey (if d<0
+), or Draw (if d=0
+). Use the capitalization shown above.
+
+Example
+InputCopy
+8
+4
+4 3 1 4
+3 5 3 3
+1
+10
+5
+2
+5 10
+5 1
+2
+10 10
+10 10
+2
+2 3
+4 1
+2
+1 3
+4 2
+4
+2 2 2 2
+5 2 3 4
+4
+2 1 1 2
+1 5 2 1
+OutputCopy
+Sunny
+Sunny
+Sunny
+Draw
+Draw
+Aubrey
+Draw
+Sunny
+Note
+In the first test case Sunny can buy at the first pair and skip the second. The difference is now 1
+. If Aubrey skips the third pair, Sunny buys at the fourth and the final difference is 2
+. If Aubrey buys at the third, the difference becomes 3
+, and if she buys at the fourth, the difference falls to 2
+. Sunny can therefore guarantee a win.
+
+In the sixth test case, buying immediately gives Sunny a difference of 1−4=−3
+. He can recover only 3−2=1
+ at the second pair. If he skips the first pair, Aubrey buys at the second and the difference becomes 2−3=−1
+. Aubrey wins either way.
+
+
