@@ -1,127 +1,73 @@
-B1. Yukari Yakumo and the Boundary Stones (Easy Version)
-time limit per test1.5 seconds
+C. Max Substitution
+time limit per test2 seconds
 memory limit per test256 megabytes
-There is a significant difference between the easy and hard versions of this problem. Please read the statement carefully.
 
-Yukari Yakumo has placed x
- boundary stones of power 1
- and y
- boundary stones of power 2
- on the ground.
+You are given an array a
+ of length n
+. In one operation, you may replace the unique largest element in a
+ with any strictly smaller positive integer (i.e., any integer x
+ such that 1≤x<max(a)
+). You can only perform this operation if a
+ has a unique largest element.
 
-Yukari has a spell s
- consisting of the characters + and - (|s|=m
-). Yukari chooses a prefix of s
- (possibly empty) and then performs every character of this prefix in order.
-
-When performing the i
--th character of the prefix, Yukari chooses a stone that is currently on the ground. The chosen stone changes as follows:
-
-if si=+
-, its power increases by 1
-; however, if its power is 2
-, then its power does not change, and a new stone of power 2
- appears on the ground instead (the original stone stays on the ground);
-if si=−
-, its power decreases by 1
-; however, if its power is 1
-, then the stone disappears.
-If there is no stone on the ground, the remaining characters cannot be performed, and the number of stones on the ground at that moment is 0
+Determine the number of distinct∗
+ arrays that can be obtained by performing the operation any number of times (possibly zero). Since the answer may be large, output it modulo 109+7
 .
 
-Yukari chooses the prefix and the stone for every spell so that the number of stones on the ground is as large as possible. Find this maximum number of stones.
+∗
+Two arrays a
+ and b
+ are considered distinct if they differ in at least one position, i.e., there exists an index i
+ such that ai≠bi
+.
 
 Input
 Each test contains multiple test cases. The first line contains the number of test cases t
- (1≤t≤100
+ (1≤t≤1000
 ). The description of the test cases follows.
 
-Each test case is described as follows.
+The first line of each test case contains a single integer n
+ (1≤n≤2⋅105
+) — the length of the array.
 
-The first line contains three integers x
-, y
-, and m
- (0≤x,y≤50
-, 1≤x+y≤50
-, 1≤m≤50
-) — the number of stones of power 1
-, the number of stones of power 2
-, and the length of the spell.
+The second line of each test case contains n
+ integers a1,a2,…,an
+ (1≤ai≤109
+) — the elements of the array.
 
-The second line contains a string s
- of length m
- consisting of the characters + and - — the spell.
+It is guaranteed that the sum of n
+ over all test cases does not exceed 2⋅105
+.
 
 Output
-For each test case, output a single integer — the maximum number of stones Yukari can leave on the ground.
+For each test case, output a line with a single integer — the number of distinct arrays that can be obtained by performing the operation any number of times, modulo 109+7
+.
 
 Example
 InputCopy
-4
-1 2 5
--+-+-
-1 1 5
--+-+-
-0 1 5
------
-0 50 10
-++++++++++
-OutputCopy
 5
 3
+2 2 1
+2
+1000000000 1
+4
+6 7 2 2
+3
+3 4 2
 1
-60
+1
+OutputCopy
+1
+1000000000
+32
+9
+1
 Note
-In the first test case, x=1
-, y=2
-, so the stones have powers 1
-, 2
-, 2
-; s=−+−+−
-. One optimal play is:
+In the first test case, since the maximum element 2
+ is not unique, the only array that can be obtained is [2,2,1]
+ — the initial array.
 
-the empty prefix: 1,2,2
-;
-- on a stone of power 2
-: 1,1,2
-;
-+ on a stone of power 2
-: 1,1,2,2
-;
-- on a stone of power 2
-: 1,1,1,2
-;
-+ on a stone of power 2
-: 1,1,1,2,2
-;
-- on a stone of power 2
-: 1,1,1,1,2
+In the second test case, the maximum element is 1000000000
+. It can be shown that after any number of operations, the possible arrays are [1,1],[2,1],[3,1],…[1000000000,1]
+. Hence the answer is 1000000000
 .
-No prefix leaves more than 5
- stones, so the answer is 5
-.
-In the second test case, x=1
-, y=1
-, so the stones have powers 1
-, 2
-; s=−+−+−
-. The best play removes the stone of power 1
- with the first -, copies the remaining stone of power 2
- (2,2
-), lowers one of them back to 1
- and copies the other one again, so after four spells the stones are 1,2,2
- and the answer is 3
-.
-
-In the third test case, x=0
-, y=1
-, so the only stone has power 2
-; every spell is -, so the number of stones never exceeds 1
- (take the empty prefix), and the answer is 1
-.
-
-In the fourth test case, y=50
-, so all stones have power 2
-; every + spell copies a stone, hence the answer is 50+10=60
-.
-
