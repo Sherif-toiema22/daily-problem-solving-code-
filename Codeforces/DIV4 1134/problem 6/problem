@@ -1,128 +1,135 @@
-D. Reverse Partition
+F. Value Counters
 time limit per test2 seconds
 memory limit per test256 megabytes
-You are given positive integers n
- and m
-.
 
-A partition is an array p
- of m
- positive integers such that p1+p2+…+pm=n.
-
-For any array b
+For a permutation∗
+ p
  of length n
- and a partition p
-, define f(b,p)
- as an array c
- of length m
- where:
+, an array b1,b2,…,bn
+ is defined as follows:
 
-c1
- is the sum of the first p1
- elements of b
-,
-c2
- is the sum of the next p2
- elements of b
-,
-...
+Initially, all elements of b
+ are equal to 0
+. Then, consider every pair (x,y)
+ such that 1≤x<y≤n
+ and x
+ appears to the left of y
+ in p
+. For each such pair:
 
-cm
- is the sum of the last pm
- elements of b
+bx
+ is decreased by 1
+;
+by
+ is increased by 1
 .
-For an array d
- of length n
-, let e
- be the array obtained by reversing d
-. A partition p
- is a special partition of d
- if f(d,p)=f(e,p)
-.
-
-You are given an array a
- of length n
-. You must answer q
- independent queries. For each query, you are given two integers i
- and v
-. Set ai:=ai+v
-, and then output the number of special partitions of a
-. Since the answer may be large, output it modulo 109+7
+Note that the array b
+ is indexed by the values of the elements, not by their positions: bx
+ is the counter of the number x
+, wherever it is located in p
+. For example, for p=[2,1,3]
+, the pairs are (1,3)
+ and (2,3)
+, so b=[−1,−1,2]
 .
 
-Note that the queries are independent, meaning that after each query, a
- reverts to its original value.
+You are given n
+ integers b1,b2,…,bn
+. Find a permutation p
+ that gives this array, or report that there is no such permutation.
+
+∗
+A permutation of length n
+ is an array consisting of n
+ distinct integers from 1
+ to n
+ in arbitrary order. For example, [2,3,1,5,4]
+ is a permutation, but [1,2,2]
+ is not a permutation (2
+ appears twice in the array), and [1,3,4]
+ is also not a permutation (n=3
+ but there is 4
+ in the array).
 
 Input
 Each test contains multiple test cases. The first line contains the number of test cases t
  (1≤t≤104
 ). The description of the test cases follows.
 
-The first line of each test case contains three integers n
-, m
-, and q
- (1≤m≤n≤2⋅105,1≤q≤2⋅105
-) – the length of a
-, the length of the partition, and the number of queries respectively.
+The first line of each test case contains a single integer n
+ (1≤n≤2⋅105
+) — the length of the permutation.
 
 The second line of each test case contains n
- integers – a1,a2,…,an
- (|ai|≤109
-).
-
-The next q
- lines of each test case contain two integers i
- and v
- (1≤i≤n,|v|≤109
-).
+ integers b1,b2,…,bn
+ (−n≤bx≤n
+) — the given array.
 
 It is guaranteed that the sum of n
- and the sum of q
- over all test cases do not exceed 2⋅105
+ over all test cases does not exceed 2⋅105
 .
 
 Output
-For each query, output a single integer — the number of special partitions of a
- for the query, modulo 109+7
+For each test case, print −1
+ if there is no such permutation. Otherwise, print n
+ integers p1,p2,…,pn
 .
+
+It can be shown that if such a permutation exists, it is unique.
 
 Example
 InputCopy
-2
-5 2 3
-1 2 3 2 1
-3 0
-2 1
-5 -1
-8 3 6
-3 1 4 5 1 7 2 3
-1 0
-4 2
-8 -2
-2 1
-5 -1
-7 3
-OutputCopy
-4
-2
-0
+5
 3
+0 -1 1
 1
 0
-6
+2
+1 1
+4
+-2 1 -1 2
+3
+-1 0 1
+OutputCopy
+2 3 1
 1
-1
+-1
+3 1 4 2
+-1
 Note
-In the first test case there are 3
- queries:
+In the first test case, p=[2,3,1]
+. The only pair of values x<y
+ such that x
+ is to the left of y
+ is x=2
+, y=3
+. Therefore, b1=0
+, b2=−1
+, and b3=1
+. Here b1
+ corresponds to the value 1
+, which is the last element of p
+.
 
-In the first query, the array is a=[1,2,3,2,1]
-. The special partitions are [1,4],[2,3],[3,2]
-, and [4,1]
+In the third test case, the permutation [1,2]
+ gives b1=−1
+, b2=1
+, and the permutation [2,1]
+ gives b1=0
+, b2=0
+. So no permutation gives b1=1
+, b2=1
 .
-In the second query, the array is a=[1,3,3,2,1]
-. The special partitions are [1,4]
-, and [4,1]
+
+In the fourth test case, p=[3,1,4,2]
+. The pairs of values x<y
+ such that x
+ is to the left of y
+ are (1,2)
+, (1,4)
+, and (3,4)
+. Therefore, b1=−2
+, b2=1
+, b3=−1
+, and b4=2
 .
-In the third query, the array is a=[1,2,3,2,0]
-. It can be shown that there are no special partitions.
