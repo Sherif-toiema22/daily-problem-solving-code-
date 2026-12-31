@@ -1,0 +1,83 @@
+Alice and Bob are both professional powerlifters. In front of them is a cake divided into slices arranged in a grid of size n×m
+. The slice in the i
+-th row and j
+-th column is denoted by (i,j)
+, with (1,1)
+ at the top left and (n,m)
+ at the bottom right. The slice at (x,y)
+ is made of uranium and contains a million calories.
+
+Initially, all n⋅m
+ slices of the cake are uneaten. Alice and Bob take turns, starting with Alice. Each turn consists of the following two steps:
+
+The current player chooses an uneaten slice that is not surrounded on all four sides by uneaten slices. Formally, an uneaten slice (p,q)
+ can be chosen if and only if at least one of the four neighboring positions (p−1,q)
+, (p+1,q)
+, (p,q−1)
+, or (p,q+1)
+ is empty — it either lies outside the grid or corresponds to a slice that has already been eaten.
+The current player eats the chosen slice, making the corresponding position empty.
+The player who eats the uranium slice immediately wins the game. Determine who wins the game if both players play optimally.
+
+Input
+Each test contains multiple test cases. The first line contains the number of test cases t
+ (1≤t≤104
+). The description of the test cases follows.
+
+The first line of each test case contains two positive integers n
+ and m
+ (1≤n⋅m≤2⋅105
+) — the number of rows and columns of the grid, respectively.
+
+The second line of each test case contains two integers x
+ and y
+ (1≤x≤n
+, 1≤y≤m
+) — the location of the uranium slice.
+
+It is guaranteed that the sum of n⋅m
+ over all test cases does not exceed 2⋅105
+.
+
+Output
+For each test case, output "Alice" if Alice wins the game, and "Bob" otherwise.
+
+You can output the answer in any case (upper or lower). For example, the strings "aLiCe", "alice", "Alice", and "ALICE" will be recognized as Alice responses.
+
+Example
+InputCopy
+7
+3 3
+2 3
+3 3
+2 2
+4 4
+2 1
+5 9
+2 4
+6 5
+3 3
+3 5
+1 2
+5 7
+3 5
+OutputCopy
+Alice
+Bob
+Alice
+Bob
+Alice
+Alice
+Bob
+Note
+In the first test case, Alice can eat any of the eight slices on the border of the grid on her first turn. By choosing the uranium slice at (2,3)
+, she immediately wins the game.
+
+Figure 1: The cake in the first test case, with the uranium slice marked in green.
+In the second test case, neither player can eat the uranium slice at (2,2)
+ until at least one of the four neighboring slices (1,2)
+, (2,1)
+, (2,3)
+, or (3,2)
+ has been eaten. For example, if Alice eats the slice at (1,2)
+ on her first turn, Bob can immediately eat the uranium slice and win the game. It can be shown that Bob has a winning strategy
